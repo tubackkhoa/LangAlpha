@@ -481,7 +481,7 @@ class TestAComponentLinkAlwaysLandsSomewhere:
     never publishes (shipped, but nothing loads it) and one it marks hidden,
     which is activated programmatically and never listed. The shipped set has
     one of each today -- ``alternative-data``'s ``x-api`` and
-    ``langalpha-service``'s ``onboarding`` -- which is how the dead click got
+    ``alphasharpe-service``'s ``onboarding`` -- which is how the dead click got
     here, and why the filter asks the listing rather than the registry.
     """
 

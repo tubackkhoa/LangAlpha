@@ -1665,10 +1665,10 @@ BASE_BUNDLES = ["alternative_data", "firecrawl", "langalpha_deliverables", "lang
 SHIPPED_BUNDLES = {
     "alternative-data",
     "firecrawl",
-    "langalpha-deliverables",
-    "langalpha-market-data",
-    "langalpha-research",
-    "langalpha-service",
+    "alphasharpe-deliverables",
+    "alphasharpe-market-data",
+    "alphasharpe-research",
+    "alphasharpe-service",
     "yfinance",
 }
 

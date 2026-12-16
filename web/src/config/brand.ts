@@ -15,7 +15,7 @@ const OWN_PREFIX = /^langalpha(?=[-_])/;
 
 /**
  * A plugin's, skill's or server's name as a person reads it. The ones the app
- * ships are named for the product (`langalpha-research`, `langalpha-doc`), and
+ * ships may be named for the product (`langalpha-doc`), and
  * those names are identifiers: stored settings, the agent's prompts and paths
  * on every computer use them. So a product with its own name shows that name
  * in their place, and every request still sends the name as it is.

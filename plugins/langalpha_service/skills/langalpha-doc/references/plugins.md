@@ -79,7 +79,7 @@ Everything else in the folder is ignored.
   "description": "FX rates for research notes"
 }
 ```
-`name` is required: lowercase letters, digits, `.` and `-`, starting and ending with a letter or digit, no `--` or `..`, at most 64 characters. `alternative-data`, `langalpha-deliverables`, `langalpha-market-data`, `langalpha-research`, `langalpha-service` and `yfinance` are taken.
+`name` is required: lowercase letters, digits, `.` and `-`, starting and ending with a letter or digit, no `--` or `..`, at most 64 characters. `alternative-data`, `alphasharpe-deliverables`, `alphasharpe-market-data`, `alphasharpe-research`, `alphasharpe-service` and `yfinance` are taken.
 
 `mcp.json`:
 ```json
