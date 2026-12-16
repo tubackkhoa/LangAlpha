@@ -28,6 +28,7 @@ import { PluginKeysStep } from '../PluginKeysStep';
 import { PluginOutcome, type PluginOutcomeOf } from '../PluginOutcome';
 import { RefusalView } from '../RefusalView';
 import { changedSubagents, pluginStatus, storedKeys, uninstallLines } from './pluginStatus';
+import { shownName } from '@/config/brand';
 
 /**
  * Every verb a plugin answers (switch, update, export, uninstall), shared by
@@ -192,7 +193,7 @@ export function usePluginLifecycle(
         'after',
       );
       toast({
-        title: t('plugins:card.uninstalledTitle', { plugin: plugin.name }),
+        title: t('plugins:card.uninstalledTitle', { plugin: shownName(plugin.name) }),
         description:
           lines.length > 0 ? (
             <>
@@ -225,7 +226,7 @@ export function usePluginLifecycle(
       />
       {asked && (
         <PluginDialog
-          title={t('plugins:card.updateKeysTitle', { plugin: plugin.name })}
+          title={t('plugins:card.updateKeysTitle', { plugin: shownName(plugin.name) })}
           subtitle={t('plugins:install.stepKeys')}
           dismissable={!busy}
           onClose={keys.close}
@@ -244,7 +245,7 @@ export function usePluginLifecycle(
       {outcome && (
         <PluginOutcome
           outcome={outcome}
-          title={t('plugins:card.updatedTitle', { plugin: plugin.name })}
+          title={t('plugins:card.updatedTitle', { plugin: shownName(plugin.name) })}
           onDone={() => setOutcome(null)}
         />
       )}

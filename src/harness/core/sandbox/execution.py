@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any
 
 import structlog
 
+from src.config.product import get_product
 from src.observability import (
     safe_record,
     sandbox_execute_duration_ms,
@@ -32,6 +33,7 @@ from chartkit.protocol import CHART_FILE_ENV, SNAPSHOT_DIR_ENV
 from harness.core.sandbox._shared import (
     ALLOWED_SERVERS_ENV,
     EXCEPTION_FILE_ENV,
+    PRODUCT_NAME_ENV,
     SANDBOX_TIMEOUT,
     TURN_CWD_ENV,
     WORKSPACE_CONFIG_ENV,
@@ -291,6 +293,7 @@ def _job_env(
         # Where the `la` CLI finds the token and address it calls the API
         # with; absent until the server writes one.
         "LANGALPHA_TOKEN_FILE": sandbox.layout.cli_token,
+        PRODUCT_NAME_ENV: get_product().name,
     }
     if context.thread_id:
         env[SNAPSHOT_DIR_ENV] = sandbox.workspace().join(

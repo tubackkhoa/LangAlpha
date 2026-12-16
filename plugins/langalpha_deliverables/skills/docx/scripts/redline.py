@@ -25,12 +25,14 @@ along with the body.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 from lxml import etree
 
 from docx_parts import (
+
     Package,
     editable_runs,
     is_element,
@@ -46,6 +48,10 @@ from docx_parts import (
     split_run,
     wrap_deleted,
 )
+
+# Who an edit or comment is by unless --author says: the product's name,
+# which every command on the computer is given.
+DEFAULT_AUTHOR = os.environ.get("LANGALPHA_PRODUCT_NAME") or "LangAlpha"
 
 # The whole set: w:tblPrExChange records a row's own table-property exception and
 # w:tblGridChange does not end in PrChange, so neither turns up by pattern. One left
@@ -689,7 +695,7 @@ def main(argv: list[str]) -> None:
     except Exception as exc:  # noqa: BLE001 - the message is the diagnosis
         fail(f"cannot open {path}: {exc}")
 
-    author = flags.get("--author", "LangAlpha")
+    author = flags.get("--author", DEFAULT_AUTHOR)
     date = flags.get("--date", now_stamp())
     out = flags.get("--out")
 

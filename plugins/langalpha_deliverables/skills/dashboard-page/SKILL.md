@@ -1,6 +1,6 @@
 ---
 name: dashboard-page
-description: "The user's own LangAlpha Dashboard: build or change the page they see when they open LangAlpha, with live market data and custom data refreshed on a schedule"
+description: "The user's own Dashboard: build or change the page they see when they open the app, with live market data and custom data refreshed on a schedule"
 ---
 
 # Dashboard page

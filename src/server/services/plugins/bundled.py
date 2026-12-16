@@ -23,6 +23,8 @@ from typing import Any
 
 from harness.agent.parts import AgentPart, absent, installed
 from harness.config.plugins import Bundle, bundle_folders, bundles, bundles_on_disk
+from src.config.product import NAME as PRODUCT_NAME
+from src.config.product import get_product
 from src.server.models.plugin import PluginComponentRef, PluginInfo
 from src.server.services.plugins.agents import AGENTS_DIR, AgentPlan, collect_agents
 from src.server.services.icon_urls import source_icon_url
@@ -312,6 +314,10 @@ def _bundle_mark(bundle: Bundle) -> str | None:
     return icon_value(bundle.namespace.get("icon"))
 
 
+#: Our bundles' repository, shown only while the deployment is LangAlpha.
+_OWN_REPOSITORY = "github.com/ginlix-ai/langalpha"
+
+
 def _info(
     bundle: Bundle,
     disabled: Collection[str],
@@ -329,18 +335,29 @@ def _info(
         # Everything it brings is withheld from this reader.
         return None
     author = manifest.get("author")
+    author_name = _text(author.get("name")) if isinstance(author, dict) else None
+    homepage = _text(manifest.get("homepage"))
+    repository = _text(manifest.get("repository"))
+    product = get_product()
+    if author_name == PRODUCT_NAME and product.name != PRODUCT_NAME:
+        # A bundle we ship belongs to whatever product this deployment is, so a
+        # deployment with its own name does not show ours, our site or our repo.
+        author_name = product.name
+        homepage = product.links.docs
+        if repository and _OWN_REPOSITORY in repository:
+            repository = None
     keywords = manifest.get("keywords")
     return PluginInfo(
         name=name,
         version=_text(manifest.get("version")),
         description=_text(manifest.get("description")) or "",
-        author=_text(author.get("name")) if isinstance(author, dict) else None,
-        homepage=_text(manifest.get("homepage")),
+        author=author_name,
+        homepage=homepage,
         source_type=SOURCE_TYPE,
         source_ref=None,
         enabled=name not in disabled,
         icon_url=icon_url,
-        repository=_text(manifest.get("repository")),
+        repository=repository,
         license=_text(manifest.get("license")),
         keywords=[
             k for k in (keywords if isinstance(keywords, list) else []) if isinstance(k, str)

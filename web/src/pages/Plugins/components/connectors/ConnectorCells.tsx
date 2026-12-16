@@ -20,6 +20,7 @@ import type { ScopeWorkspace } from '../ScopeControl';
 import { partialReachText } from '../pluginsPage/pluginReach';
 import { CellAction, CellMenu, CellState, SurfaceCell } from '../surface/Surface';
 import { capitalizeFirst } from '../../utils/sentence';
+import { shownName } from '@/config/brand';
 
 /**
  * A connector as one cell: logo, name, one line, and the trailing state that
@@ -234,7 +235,7 @@ export function ConnectorMenu({
           <span>{t('plugins:connectorsPage.edit')}</span>
           {owned && (
             <span className="connector-menu-hint">
-              {t('plugins:connectorsPage.editDetaches', { plugin: server.plugin_name })}
+              {t('plugins:connectorsPage.editDetaches', { plugin: shownName(server.plugin_name ?? '') })}
             </span>
           )}
         </span>
@@ -286,7 +287,7 @@ export function BuiltinConnectorCell({
       mark={<BrandMark name={server.name} size="md" {...builtinServerMark(server)} />}
       name={server.name}
       meta={workspacesLoading ? null : partialReachText(t, server, workspaces)}
-      line={server.description || server.plugin_name}
+      line={server.description || (server.plugin_name ? shownName(server.plugin_name) : null)}
       off={!on}
       trailing={busy ? <Loader size={14} className="text-current" /> : <CellState state={on ? 'on' : 'off'} />}
       onOpen={onOpen}

@@ -17,7 +17,11 @@ from harness.agent.tools.code_execution import create_execute_code_tool
 from harness.agent.tools.command_handoff import JOB_ENV_KEY
 from harness.core.paths import WorkspaceLayout
 from harness.core.sandbox import execution
-from harness.core.sandbox._shared import PREVIOUS_ENV_NAMES, WORKSPACE_CONFIG_ENV
+from harness.core.sandbox._shared import (
+    PREVIOUS_ENV_NAMES,
+    PRODUCT_NAME_ENV,
+    WORKSPACE_CONFIG_ENV,
+)
 from chartkit.protocol import (
     CHART_FILE_ENV,
     CHART_VIEWS_ENV,
@@ -67,6 +71,12 @@ class TestJobEnv:
     def test_a_name_of_the_job_own_wins(self):
         env = self._env(JobContext(env={"MCP_TRACE_FILE": "/elsewhere"}))
         assert env["MCP_TRACE_FILE"] == "/root/.jobs/c1/trace"
+
+    def test_a_command_knows_the_products_name(self, monkeypatch):
+        from src.config.product import Product
+
+        monkeypatch.setattr(execution, "get_product", lambda: Product(name="Other", identity="You are Other."))
+        assert self._env(JobContext())[PRODUCT_NAME_ENV] == "Other"
 
     def test_no_views_no_name(self):
         env = self._env(JobContext(thread_id="t1"))

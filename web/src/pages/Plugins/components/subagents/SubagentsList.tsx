@@ -64,6 +64,7 @@ import {
 } from './subagentText';
 import '../pluginsPage/pluginsPage.css';
 import './subagents.css';
+import { shownName } from '@/config/brand';
 
 /**
  * Subagents → Yours, in the Skills list's grammar: what the user wrote (and
@@ -217,7 +218,7 @@ export function SubagentsList() {
         title={
           <span className="pp-group-title">
             <BrandMark name={group.plugin.name} size="xs" {...(info ? pluginMark(info) : { kind: 'plugin' as const })} />
-            {group.plugin.display_name}
+            {shownName(group.plugin.display_name)}
           </span>
         }
         count={group.rows.length}

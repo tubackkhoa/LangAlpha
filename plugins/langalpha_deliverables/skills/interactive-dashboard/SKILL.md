@@ -18,7 +18,7 @@ Use this skill for a **live, served web app** — one that needs a running serve
 - User explicitly says "preview", "web view", "web app", or wants it running at a URL
 
 **Do NOT use if:**
-- User wants **their LangAlpha Dashboard**, the page they see when they open LangAlpha, built or changed. That's `.agents/skills/dashboard-page/SKILL.md`: a page LangAlpha keeps a copy of, which opens while the computer is off. A running app cannot. The user can still set a running app as their Dashboard from the file panel; it opens only while the computer is on.
+- User wants **their Dashboard**, the page they see when they open the app, built or changed. That's `.agents/skills/dashboard-page/SKILL.md`: a page LangAlpha keeps a copy of, which opens while the computer is off. A running app cannot. The user can still set a running app as their Dashboard from the file panel; it opens only while the computer is on.
 - User wants a **self-contained HTML report** — even an *interactive* one (sortable tables, tabs, hover/zoom charts) over a **data snapshot**. That's `.agents/skills/html-report/SKILL.md`: one file in the task directory, keepable, printable, PDF-exportable, share-linkable. Interactivity by itself does **not** require a dashboard.
 - User wants a **static chart image** → matplotlib/plotly `savefig`.
 - User wants an **in-chat figure** → `inline-widget` (`ShowWidget`).

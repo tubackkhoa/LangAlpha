@@ -4,6 +4,7 @@ import type { BrandArt } from '@/lib/brandArt';
 import { BrandMark } from '@/pages/ChatAgent/components/mcp/BrandMark';
 import type { MarkKind } from '@/pages/ChatAgent/components/mcp/KindTile';
 import './surface/surface.css';
+import { shownName } from '@/config/brand';
 
 /**
  * A detail on the Plugins page (server / skill / plugin / catalog entry) is a
@@ -106,7 +107,7 @@ export function DetailPage({
         {crumb && (
           <>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            <span aria-current="page">{crumb}</span>
+            <span aria-current="page">{shownName(crumb)}</span>
           </>
         )}
       </nav>
@@ -158,7 +159,7 @@ export function DetailHeader({
       <div className="detail-head-text">
         <div className="detail-head-top">
           <div className="detail-head-title">
-            <h1 id={labelId}>{name}</h1>
+            <h1 id={labelId}>{shownName(name)}</h1>
             {meta && <div className="detail-head-meta">{meta}</div>}
           </div>
           {controls && <div className="detail-head-controls">{controls}</div>}

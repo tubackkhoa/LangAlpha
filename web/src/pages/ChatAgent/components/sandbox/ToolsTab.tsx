@@ -1,6 +1,7 @@
 import { BookOpen, RefreshCw, Server } from 'lucide-react';
 import { Loader } from '@/components/ui/loader';
 import type { RefreshResult, SandboxStats } from './sandboxTypes';
+import { shownName } from '@/config/brand';
 
 interface ToolsTabProps {
   stats: SandboxStats;
@@ -52,7 +53,7 @@ export function ToolsTab({ stats, refreshing, refreshResult, onRefresh }: ToolsT
               >
                 <BookOpen className="h-4 w-4 shrink-0 mt-0.5" style={{ color: 'var(--color-accent-primary)' }} />
                 <div className="min-w-0">
-                  <span style={{ color: 'var(--color-text-primary)' }}>{skill.name}</span>
+                  <span style={{ color: 'var(--color-text-primary)' }}>{shownName(skill.name)}</span>
                   {skill.description && (
                     <p className="text-xs mt-0.5 line-clamp-2" style={{ color: 'var(--color-text-tertiary)' }}>
                       {skill.description}

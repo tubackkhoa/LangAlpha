@@ -50,6 +50,7 @@ import {
 } from './pluginsPage/pluginStatus';
 import { partialReachText, pluginReach, pluginReachText } from './pluginsPage/pluginReach';
 import { usePluginLifecycle } from './pluginsPage/usePluginLifecycle';
+import { shownName } from '@/config/brand';
 
 /**
  * A plugin's page: what it is and where it came from, the one problem worth
@@ -437,7 +438,7 @@ export function PluginDetail({
     <div className="pp-verbs">
       {life.confirmingUninstall ? (
         <ConfirmStrip
-          message={t('plugins:pluginsPage.uninstallAsk', { plugin: plugin.name })}
+          message={t('plugins:pluginsPage.uninstallAsk', { plugin: shownName(plugin.name) })}
           confirmLabel={life.uninstalling ? t('common.loading') : t('plugins:card.uninstallConfirmYes')}
           cancelLabel={t('plugins:card.uninstallConfirmNo')}
           pending={life.uninstalling}
@@ -460,7 +461,7 @@ export function PluginDetail({
             </PageButton>
           </div>
           <PageButton onClick={life.requestUninstall} disabled={life.uninstalling}>
-            {t('plugins:pluginsPage.uninstallNamed', { plugin: plugin.name })}
+            {t('plugins:pluginsPage.uninstallNamed', { plugin: shownName(plugin.name) })}
           </PageButton>
         </>
       )}

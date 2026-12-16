@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import './surface.css';
+import { shownName } from '@/config/brand';
 
 /**
  * The Plugins page's list vocabulary: sections of compact cells in a grid that
@@ -216,6 +217,7 @@ export function SurfaceCell({
 }) {
   const { select, justAdded = false } = useContext(CellModeContext);
   const ref = useRef<HTMLDivElement>(null);
+  const shown = typeof name === 'string' ? shownName(name) : name;
 
   // "It went here": the list a dialog closed onto may be long, and the new
   // cell anywhere in it.
@@ -254,14 +256,14 @@ export function SurfaceCell({
               onClick={select.onToggle}
               aria-label={label}
             >
-              <span className="surface-cell-name">{name}</span>
+              <span className="surface-cell-name">{shown}</span>
             </button>
           ) : onOpen ? (
             <button type="button" className="surface-cell-open" onClick={onOpen} aria-label={label}>
-              <span className="surface-cell-name">{name}</span>
+              <span className="surface-cell-name">{shown}</span>
             </button>
           ) : (
-            <span className="surface-cell-name">{name}</span>
+            <span className="surface-cell-name">{shown}</span>
           )}
           {meta && (
             <span className="surface-cell-meta">

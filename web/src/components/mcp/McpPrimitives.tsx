@@ -7,6 +7,7 @@ import { Loader } from '@/components/ui/loader';
 import { SPRING_INDICATOR, TWEEN } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { buttonSlot } from '@/components/ui/button-class';
+import { shownName } from '@/config/brand';
 
 /**
  * Shared building blocks for the list surfaces: the Plugins page, the
@@ -104,11 +105,11 @@ export function ServerNameLine({
       className="text-sm font-medium truncate text-left hover:underline underline-offset-2"
       style={{ color: 'var(--color-text-primary)' }}
     >
-      {name}
+      {shownName(name)}
     </button>
   ) : (
     <span className="text-sm font-medium truncate" style={{ color: 'var(--color-text-primary)' }}>
-      {name}
+      {shownName(name)}
     </span>
   );
   return (

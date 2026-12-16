@@ -26,6 +26,7 @@ import { useCatalogPlugins } from '../hooks/useCatalogPlugins';
 import { useHomeOption } from '../hooks/useWorkspaceOptions';
 import { SkillDocument } from './pluginsPage/SkillDocument';
 import { SkillFiles } from './pluginsPage/SkillFiles';
+import { shownName } from '@/config/brand';
 
 /**
  * A skill's page. Its tile is the skill kind's glyph, never a vendor's: a
@@ -124,7 +125,7 @@ export function SkillDetail({
         moveBlockedReason={
           // A package's skills live at the account tier; moving one into a
           // workspace would detach it from its owner as a side effect.
-          pluginOwned ? t('plugins:scope.movePluginBlocked', { plugin: skill.plugin_name }) : null
+          pluginOwned ? t('plugins:scope.movePluginBlocked', { plugin: shownName(skill.plugin_name ?? '') }) : null
         }
         onSetWorkspaceDisabled={(id, disabled) => void actions.setWorkspaceDisabled(skill, id, disabled)}
         onMove={
@@ -140,10 +141,10 @@ export function SkillDetail({
         className="pp-note-link pp-fact-button"
         onClick={() => onOpenPlugin(pluginName)}
       >
-        {skill.plugin_name}
+        {shownName(pluginName)}
       </button>
     ) : (
-      (skill.plugin_name ?? null)
+      (skill.plugin_name ? shownName(skill.plugin_name) : null)
     );
 
   const footer = skill.deletable ? (
@@ -179,7 +180,7 @@ export function SkillDetail({
   ) : (
     <p className="pp-note">
       {pluginOwned && skill.origin !== 'platform'
-        ? t('plugins:skillsPage.pluginNote', { plugin: skill.plugin_name })
+        ? t('plugins:skillsPage.pluginNote', { plugin: shownName(skill.plugin_name ?? '') })
         : t('plugins:skillsPage.builtinNote')}
     </p>
   );
@@ -189,7 +190,7 @@ export function SkillDetail({
       <span key="plugin">
         <Trans
           i18nKey="plugins:skillsPage.fromPlugin"
-          values={{ plugin: skill.plugin_name }}
+          values={{ plugin: shownName(pluginName) }}
           // Not `link`: the parser reads that as the void HTML element and
           // drops the name it wraps, leaving an empty button.
           components={{
@@ -204,7 +205,7 @@ export function SkillDetail({
         />
       </span>
     ) : skill.plugin_name ? (
-      <span key="plugin">{skill.plugin_name}</span>
+      <span key="plugin">{shownName(skill.plugin_name)}</span>
     ) : null,
     <span key="source">
       {/* A bare workspace name reads as a tag; this says it runs nowhere else. */}

@@ -160,7 +160,6 @@ KEEPS: dict[str, tuple[tuple[str, ...], str]] = {
 #: This table only shrinks; a new literal reads ``get_product().name`` instead.
 WAITING: dict[str, int] = {
     # The dashboard-page skill's description, which mirrors its SKILL.md.
-    "src/packs/finance/skills.py": 2,
     # Plugin authors and descriptions, shown on the Plugins page. The
     # lower-case langalpha.ai homepage and author URLs beside them wait on
     # the same decision.
@@ -173,14 +172,13 @@ WAITING: dict[str, int] = {
     "plugins/yfinance/plugin.json": 1,
     # Skill text, and the scripts skills run.
     "plugins/alternative_data/skills/x-api/TROUBLESHOOTING.md": 1,
-    "plugins/langalpha_deliverables/skills/dashboard-page/SKILL.md": 10,
+    "plugins/langalpha_deliverables/skills/dashboard-page/SKILL.md": 8,
     "plugins/langalpha_deliverables/skills/dashboard-page/references/dashboard-kit.md": 9,
     "plugins/langalpha_deliverables/skills/dashboard-page/references/kit.js": 12,
-    "plugins/langalpha_deliverables/skills/docx/SKILL.md": 2,
-    "plugins/langalpha_deliverables/skills/docx/scripts/comments.py": 2,
+    "plugins/langalpha_deliverables/skills/docx/SKILL.md": 1,
+    "plugins/langalpha_deliverables/skills/docx/scripts/comments.py": 1,
     "plugins/langalpha_deliverables/skills/docx/scripts/redline.py": 1,
-    "plugins/langalpha_deliverables/skills/interactive-dashboard/SKILL.md": 5,
-    "plugins/langalpha_deliverables/skills/xlsx/SKILL.md": 5,
+    "plugins/langalpha_deliverables/skills/interactive-dashboard/SKILL.md": 3,
     "plugins/langalpha_service/skills/langalpha-doc/SKILL.md": 1,
     "plugins/langalpha_service/skills/langalpha-doc/references/plugins.md": 1,
     # Route docstrings, which are the API's published descriptions.

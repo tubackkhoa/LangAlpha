@@ -10,6 +10,7 @@ import { CellAction, CellMenu, CellState, SurfaceCell } from './surface/Surface'
 import { partsLabel, statusLine, type PluginStatus } from './pluginsPage/pluginStatus';
 import { usePluginLifecycle } from './pluginsPage/usePluginLifecycle';
 import './pluginsPage/pluginsPage.css';
+import { shownName } from '@/config/brand';
 
 /**
  * One plugin as a cell: its logo, what it carries, one line (its description,
@@ -48,7 +49,7 @@ export function PluginCard({
     return (
       <div className="pp-confirm">
         <ConfirmStrip
-          message={t('plugins:pluginsPage.uninstallAsk', { plugin: plugin.name })}
+          message={t('plugins:pluginsPage.uninstallAsk', { plugin: shownName(plugin.name) })}
           confirmLabel={life.uninstalling ? t('common.loading') : t('plugins:card.uninstallConfirmYes')}
           cancelLabel={t('plugins:card.uninstallConfirmNo')}
           pending={life.uninstalling}

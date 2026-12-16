@@ -57,6 +57,7 @@ import {
   type SubagentText,
 } from './subagentText';
 import { DescriptionField, InstructionsField } from './TextFields';
+import { shownName } from '@/config/brand';
 
 /**
  * A subagent's page. A custom one is the user's text, edited here and saved
@@ -97,7 +98,7 @@ export function SubagentDetail({
       <span>
         <Trans
           i18nKey="plugins:subagents.source.pluginLink"
-          values={{ plugin: view.plugin.display_name }}
+          values={{ plugin: shownName(view.plugin.display_name) }}
           components={{
             open: (
               <button

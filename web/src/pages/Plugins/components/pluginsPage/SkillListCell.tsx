@@ -7,6 +7,7 @@ import { isPluginOwned, isPluginSuppressed, skillScopeId } from '../../utils/pro
 import { useWorkspaceOptions } from '../../hooks/useWorkspaceOptions';
 import { CellMenu, CellState } from '../surface/Surface';
 import { SkillCell } from './componentCells';
+import { shownName } from '@/config/brand';
 
 /**
  * A skill in Skills → Yours. No switch on the cell: on/off, the workspaces it
@@ -98,7 +99,7 @@ export function SkillListCell({
           ) : (
             <p className="pp-menu-note">
               {isPluginOwned(skill) && skill.origin !== 'platform'
-                ? t('plugins:skillsPage.pluginNote', { plugin: skill.plugin_name })
+                ? t('plugins:skillsPage.pluginNote', { plugin: shownName(skill.plugin_name ?? '') })
                 : t('plugins:skillsPage.builtinNote')}
             </p>
           )}

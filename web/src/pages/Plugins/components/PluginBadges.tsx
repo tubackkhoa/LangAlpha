@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { ComponentProps } from 'react';
 import { MetaText, TagBadge } from '@/components/mcp/McpPrimitives';
 import { isPluginSuppressed, type PluginProvenancedRow } from '../utils/provenance';
+import { shownName } from '@/config/brand';
 
 /**
  * The two provenance badges every plugin-aware surface renders: "this row came
@@ -44,11 +45,12 @@ export function PluginOriginBadge({
 }) {
   const { t } = useTranslation();
   if (!plugin) return null;
-  const label = t('plugins:component.fromPlugin', { plugin });
+  const shown = shownName(plugin);
+  const label = t('plugins:component.fromPlugin', { plugin: shown });
   if (variant === 'prose') return <MetaText>{label}</MetaText>;
   return (
     <TagBadge soft title={label} bracket={bracket}>
-      {plugin}
+      {shown}
     </TagBadge>
   );
 }
@@ -68,7 +70,7 @@ export function PluginSuppressedBadge({
 }) {
   const { t } = useTranslation();
   if (!row || !isPluginSuppressed(row)) return null;
-  const label = t('plugins:component.suppressed', { plugin: row.plugin_name });
+  const label = t('plugins:component.suppressed', { plugin: shownName(row.plugin_name ?? '') });
   if (variant === 'prose') return <MetaText>{label}</MetaText>;
   return (
     <TagBadge soft title={label}>

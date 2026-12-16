@@ -17,6 +17,7 @@ import {
 } from './sections';
 import { connectorAttention, type ShellData } from './useShellData';
 import { SidebarReveal } from '@/components/Sidebar/SidebarReveal';
+import { shownName } from '@/config/brand';
 
 /**
  * The page's own navigation: the sections, then every installed plugin as a
@@ -127,10 +128,10 @@ export function PluginsRail({
         to={`?${search.toString()}`}
         className={cn('page-rail-link', active && 'is-active', !plugin.enabled && 'is-off')}
         aria-current={active ? 'page' : undefined}
-        title={plugin.name}
+        title={shownName(plugin.name)}
       >
         <BrandMark name={plugin.name} size="xs" className="plugins-rail-mark" {...pluginMark(plugin)} />
-        <span className={cn('page-rail-name', active && 'rail-prompt')}>{plugin.name}</span>
+        <span className={cn('page-rail-name', active && 'rail-prompt')}>{shownName(plugin.name)}</span>
         {!plugin.enabled && <span className="sr-only">{t('plugins:shell.pluginOff')}</span>}
         {problem && (
           <>

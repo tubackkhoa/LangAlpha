@@ -510,3 +510,28 @@ class TestAComponentLinkAlwaysLandsSomewhere:
         _write_skill(bundles_dir / "alt", "not-in-the-registry")
 
         assert component_owners().skills == {"not-in-the-registry": "alt"}
+
+
+class TestProductName:
+    @pytest.mark.asyncio
+    async def test_our_bundles_show_the_deployments_product_not_ours(self, bundles_dir, monkeypatch):
+        from src.config.product import Product, ProductLinks
+
+        ours = {**_manifest("ours"), "homepage": "https://langalpha.ai",
+                "repository": "https://github.com/ginlix-ai/langalpha"}
+        wrapped = {**_manifest("wrapped"), "repository": "https://github.com/example/tool"}
+        theirs = {**_manifest("theirs"), "author": {"name": "Someone"}, "homepage": "https://example.test"}
+        for name, manifest in (("ours", ours), ("wrapped", wrapped), ("theirs", theirs)):
+            _write(bundles_dir, name, manifest=manifest)
+
+        listed = {i.name: (i.author, i.homepage, i.repository) for i in await list_bundled()}
+        assert listed["ours"] == ("LangAlpha", "https://langalpha.ai", "https://github.com/ginlix-ai/langalpha")
+
+        other = Product(name="Other", identity="You are Other.", links=ProductLinks(docs=None, download=None))
+        monkeypatch.setattr(bundled, "get_product", lambda: other)
+        listed = {i.name: (i.author, i.homepage, i.repository) for i in await list_bundled()}
+        assert listed == {
+            "ours": ("Other", None, None),
+            "wrapped": ("Other", None, "https://github.com/example/tool"),
+            "theirs": ("Someone", "https://example.test", None),
+        }

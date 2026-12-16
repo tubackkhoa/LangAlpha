@@ -39,6 +39,7 @@ import {
   type SubagentText,
 } from './subagentText';
 import { DescriptionField, InstructionsField } from './TextFields';
+import { shownName } from '@/config/brand';
 
 /**
  * A new custom subagent: Blank, or a copy of one the user already has. A copy
@@ -199,7 +200,7 @@ export function SubagentNew({
                   meta={startMeta(t, s, models, locale)}
                   line={
                     s.source === 'plugin'
-                      ? t('plugins:subagents.fromPluginLine', { plugin: s.plugin.display_name, description: s.description })
+                      ? t('plugins:subagents.fromPluginLine', { plugin: shownName(s.plugin.display_name), description: s.description })
                       : s.description
                   }
                 />

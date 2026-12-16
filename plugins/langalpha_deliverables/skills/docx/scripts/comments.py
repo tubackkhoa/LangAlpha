@@ -29,12 +29,14 @@ document order, tables included).
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 from lxml import etree
 
 from docx_parts import (
+
     CT_COMMENTS,
     CT_COMMENTS_EXTENDED,
     NS,
@@ -54,6 +56,10 @@ from docx_parts import (
     split_run,
     used_para_ids,
 )
+
+# Who an edit or comment is by unless --author says: the product's name,
+# which every command on the computer is given.
+DEFAULT_AUTHOR = os.environ.get("LANGALPHA_PRODUCT_NAME") or "LangAlpha"
 
 DOC = "word/document.xml"
 COMMENTS = "word/comments.xml"
@@ -456,7 +462,7 @@ def cmd_add(pkg: Package, flags: dict) -> dict:
     exroot = extended_root(pkg, create=True)
     taken = used_para_ids(croot, exroot, pkg.tree(IDS) if pkg.has(IDS) else None, root)
     cid = next_id(croot)
-    author = flags.get("--author", "LangAlpha")
+    author = flags.get("--author", DEFAULT_AUTHOR)
     comment, para_id = build_comment(pkg, cid, text, author,
                                      flags.get("--initials", initials_for(author)),
                                      flags.get("--date", now_stamp()), taken)
@@ -499,7 +505,7 @@ def cmd_reply(pkg: Package, flags: dict) -> dict:
     root_para = thread_root(parent_map(exroot), parent_para)
     ex_entry(exroot, root_para)
     cid = next_id(croot)
-    author = flags.get("--author", "LangAlpha")
+    author = flags.get("--author", DEFAULT_AUTHOR)
     comment, para_id = build_comment(pkg, cid, text, author,
                                      flags.get("--initials", initials_for(author)),
                                      flags.get("--date", now_stamp()), taken)

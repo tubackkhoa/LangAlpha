@@ -145,6 +145,11 @@ WORKSPACE_CONFIG_ENV = "LANGALPHA_WORKSPACE_CONFIG"
 #: means every server the workspace has.
 ALLOWED_SERVERS_ENV = "LANGALPHA_ALLOWED_SERVERS"
 
+#: The product's name as people read it (``config.yaml``'s ``product.name``),
+#: for what a command writes in the user's name: a document's author, a
+#: footer. A computer's own files never read it for anything else.
+PRODUCT_NAME_ENV = "LANGALPHA_PRODUCT_NAME"
+
 #: Each name a reader on a computer looks for first, and the earlier spelling
 #: it falls back to; ``command_env`` sets only the earlier one in this release.
 PREVIOUS_ENV_NAMES: Final[Mapping[str, str]] = {
