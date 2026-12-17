@@ -817,6 +817,21 @@
           "unit": "per_1m_tokens"
         }
       }
+    ],
+    "fpt": [
+      {
+        "id": "DeepSeek-V4.1-Flash-1214",
+        "name": "DeepSeek-V4.1-Flash (FPT)",
+        "is_reasoning": true,
+        "description": "DeepSeek V4.1 Flash served by FPT AI, with image input, tool calls and 1M context",
+        "context_window": 1048576,
+        "max_output": 393216,
+        "pricing": {
+          "input": 0.28,
+          "output": 1.2,
+          "unit": "per_1m_tokens"
+        }
+      }
     ]
   },
   "provider_config": {
@@ -1119,6 +1134,17 @@
       "access_type": "api_key",
       "use_response_api": false,
       "display_name": "Cerebras",
+      "category": "inference"
+    },
+    "fpt": {
+      "sdk": "openai",
+      "base_url": "https://token-api.fpt.ai/v1",
+      "models_url": "https://token-api.fpt.ai/v1/models",
+      "env_key": "FPT_API_KEY",
+      "access_type": "api_key",
+      "byok_eligible": true,
+      "use_response_api": false,
+      "display_name": "FPT AI",
       "category": "inference"
     },
     "lm-studio": {
